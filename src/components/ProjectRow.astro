@@ -1,0 +1,62 @@
+---
+import type { Project } from '../data/site';
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<article class="flex flex-col border-b border-hairline sm:flex-row">
+  <div class="border-b border-hairline bg-panel sm:w-[260px] sm:shrink-0 sm:border-b-0 sm:border-r">
+    {project.image ? (
+      <div class="aspect-[4/3] sm:aspect-auto sm:h-full">
+        <img
+          src={project.image}
+          alt={`${project.name} screenshot`}
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    ) : (
+      <div class="flex h-full flex-col justify-center px-4 py-5 sm:px-3.5 sm:py-0">
+        {project.panel?.map((row) => (
+          <div class="py-1">
+            <div class="font-mono text-[9px] tracking-[0.1em] text-ink-3 uppercase">{row.label}</div>
+            <div class="font-mono text-[11px] leading-4 text-ink-2">{row.value}</div>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col gap-1.5 px-4 py-3.5">
+    <div class="flex items-baseline justify-between gap-3">
+      <h3 class="text-base leading-6 font-medium">{project.name}</h3>
+      <div class="flex shrink-0 items-baseline gap-3 font-mono text-[11px]">
+        {project.demo && (
+          <a href={project.demo} class="text-ink-3 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/30">Demo</a>
+        )}
+        {project.code && (
+          <a href={project.code} class="text-ink-3 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/30">Code</a>
+        )}
+      </div>
+    </div>
+    <p class="text-sm leading-[22px] text-ink-3">{project.line}</p>
+    <ul class="mt-1 flex flex-col gap-1 text-sm leading-[21px] text-ink-2">
+      {project.details.map((d) => (
+        <li class="flex gap-2">
+          <span aria-hidden="true" class="mt-[9px] block size-[3px] shrink-0 rounded-full bg-ink-3/60"></span>
+          <span>{d}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-1.5 flex flex-wrap gap-1.5">
+      {project.stack.map((s) => (
+        <span class="rounded-[4px] border border-hairline px-1.5 py-[1px] font-mono text-[10px] leading-4 text-ink-3">{s}</span>
+      ))}
+    </div>
+  </div>
+</article>
