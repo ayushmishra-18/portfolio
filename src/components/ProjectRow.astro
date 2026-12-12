@@ -1,29 +1,60 @@
 ---
-import type { Project } from '../data/site';
+import { Picture, getImage } from 'astro:assets';
+import type { Project } from '../data/projects';
+import ExternalArrow from './ExternalArrow.astro';
+
 interface Props {
   project: Project;
 }
+
 const { project } = Astro.props;
+
+const lightboxImage =
+  project.image
+    ? await getImage({
+        src: project.image,
+        format: 'webp',
+        width: Math.min(project.image.width, 1200),
+        quality: 78,
+      })
+    : null;
 ---
 
 <article class="flex flex-col border-b border-hairline sm:flex-row">
   <div class="border-b border-hairline bg-panel sm:w-[260px] sm:shrink-0 sm:border-b-0 sm:border-r">
-    {project.image ? (
-      <div class="aspect-[4/3] sm:aspect-auto sm:h-full">
-        <img
-          src={project.image}
-          alt={`${project.name} screenshot`}
-          width="1200"
-          height="900"
-          loading="lazy"
-          decoding="async"
-          class="h-full w-full object-cover"
-        />
-      </div>
+    {project.homepageVisual === 'image' && project.image ? (
+      <button
+        type="button"
+        data-lightbox-src={lightboxImage?.src ?? project.image.src}
+        data-lightbox-alt={project.imageAlt ?? `${project.name} screenshot`}
+        data-lightbox-caption={project.imageCaption ?? project.name}
+        aria-label={`Open full-size screenshot of ${project.name}`}
+        class="group relative block aspect-[4/3] w-full overflow-hidden p-2 text-left cursor-zoom-in sm:aspect-auto sm:h-full"
+      >
+        <div class="shot-frame h-full w-full overflow-hidden rounded-[4px]">
+          <Picture
+            src={project.image}
+            formats={['avif', 'webp']}
+            widths={[320, 520, 900]}
+            sizes="(max-width: 640px) 100vw, 244px"
+            quality={85}
+            alt={project.imageAlt ?? `${project.name} screenshot`}
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]"
+          />
+        </div>
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute right-3.5 bottom-3.5 rounded-[3px] border border-hairline bg-bg/90 px-1.5 py-0.5 font-mono text-[10px] leading-none text-ink-2 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+        >
+          Zoom
+        </span>
+      </button>
     ) : (
-      <div class="flex h-full flex-col justify-center px-4 py-5 sm:px-3.5 sm:py-0">
+      <div class="flex h-full flex-col justify-center divide-y divide-hairline px-4 py-2 sm:px-3.5 sm:py-1">
         {project.panel?.map((row) => (
-          <div class="py-1">
+          <div class="py-1.5">
             <div class="font-mono text-[9px] tracking-[0.1em] text-ink-3 uppercase">{row.label}</div>
             <div class="font-mono text-[11px] leading-4 text-ink-2">{row.value}</div>
           </div>
@@ -33,19 +64,54 @@ const { project } = Astro.props;
   </div>
 
   <div class="flex flex-1 flex-col gap-1.5 px-4 py-3.5">
-    <div class="flex items-baseline justify-between gap-3">
-      <h3 class="text-base leading-6 font-medium">{project.name}</h3>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <div class="flex items-baseline gap-2.5">
+        <h3 class="text-base leading-6 font-medium text-balance">
+          <a
+            href={`/work/${project.slug}`}
+            class="text-ink underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink/40"
+          >
+            {project.name}
+          </a>
+        </h3>
+      </div>
       <div class="flex shrink-0 items-baseline gap-3 font-mono text-[11px]">
+        <a
+          href={`/work/${project.slug}`}
+          class="text-ink-2 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+        >
+          Writeup →
+        </a>
         {project.demo && (
-          <a href={project.demo} class="text-ink-3 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/30">Demo</a>
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-baseline gap-0.5 text-ink-3 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+          >
+            <span>Demo</span>
+            <ExternalArrow />
+          </a>
         )}
-        {project.code && (
-          <a href={project.code} class="text-ink-3 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/30">Code</a>
-        )}
+        <a
+          href={project.code}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-baseline gap-0.5 text-ink-3 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+        >
+          <span>Code</span>
+          <ExternalArrow />
+        </a>
       </div>
     </div>
-    <p class="text-sm leading-[22px] text-ink-3">{project.line}</p>
-    <ul class="mt-1 flex flex-col gap-1 text-sm leading-[21px] text-ink-2">
+
+    {project.subtitle && (
+      <p class="font-mono text-[11px] leading-4 text-ink-3">{project.subtitle}</p>
+    )}
+
+    <p class="text-sm leading-[22px] text-pretty text-ink-3">{project.line}</p>
+
+    <ul class="mt-1 flex flex-col gap-1 text-sm leading-[21px] text-pretty text-ink-2">
       {project.details.map((d) => (
         <li class="flex gap-2">
           <span aria-hidden="true" class="mt-[9px] block size-[3px] shrink-0 rounded-full bg-ink-3/60"></span>
@@ -53,6 +119,7 @@ const { project } = Astro.props;
         </li>
       ))}
     </ul>
+
     <div class="mt-1.5 flex flex-wrap gap-1.5">
       {project.stack.map((s) => (
         <span class="rounded-[4px] border border-hairline px-1.5 py-[1px] font-mono text-[10px] leading-4 text-ink-3">{s}</span>

@@ -1,37 +1,107 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: oklch(0.145 0 0);
-  --color-ink-2: oklch(0.269 0 0);
-  --color-ink-3: oklch(0.555 0 0);
-  --color-hairline: oklch(0.923 0 0);
-  --color-panel: oklch(0.985 0 0);
+:root {
+  --bg: oklch(100% 0 0);
+  --panel: oklch(98.5% 0 0);
+  --hairline: oklch(91.5% 0 0);
+  --ink: oklch(14.5% 0 0);
+  --ink-2: oklch(26.9% 0 0);
+  --ink-3: oklch(45.5% 0 0);
+  --accent-green: oklch(48% 0.14 152);
+  --accent-green-bg: oklch(96.5% 0.025 152);
+  --dot: oklch(70.5% 0 0);
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: oklch(13% 0 0);
+  --panel: oklch(17% 0 0);
+  --hairline: oklch(25% 0 0);
+  --ink: oklch(95% 0 0);
+  --ink-2: oklch(82% 0 0);
+  --ink-3: oklch(64% 0 0);
+  --accent-green: oklch(72% 0.14 152);
+  --accent-green-bg: oklch(21% 0.035 152);
+  --dot: oklch(38% 0 0);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-hairline: var(--hairline);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-bg: var(--accent-green-bg);
   --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", monospace;
 }
 
 html {
+  scroll-padding-top: 56px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: #fff;
-  color: var(--color-ink);
+  background-color: var(--bg);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 26px;
 }
 
-::selection { background: oklch(0.145 0 0); color: #fff; }
+::selection {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
 
 .dotgrid {
-  background-image: radial-gradient(color-mix(in oklab, oklch(0.705 0 0) 60%, transparent) 1px, transparent 0);
+  background-image: radial-gradient(color-mix(in oklab, var(--dot) 55%, transparent) 1px, transparent 0);
   background-size: 10px 10px;
   background-position: center;
   mask-image: linear-gradient(to bottom, transparent, #000 45%, #000 55%, transparent);
 }
 
+.shot-frame img {
+  outline: 1px solid rgb(0 0 0 / 0.08);
+  outline-offset: -1px;
+}
+
+html.dark .shot-frame img {
+  outline-color: rgb(255 255 255 / 0.1);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(4px);
+}
+
+html.dark dialog::backdrop {
+  background: rgb(0 0 0 / 0.78);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

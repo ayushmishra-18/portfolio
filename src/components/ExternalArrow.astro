@@ -1,0 +1,10 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+<span
+  aria-hidden="true"
+  class={`inline-block transition-transform duration-150 group-hover:translate-x-[1px] group-hover:-translate-y-[1px] ${className}`}
+>↗</span>

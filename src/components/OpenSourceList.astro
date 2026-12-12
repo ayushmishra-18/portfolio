@@ -1,0 +1,88 @@
+---
+import { ORG_FILTERS, allPullRequestsUrl, pullRequests } from '../data/opensource';
+import ExternalArrow from './ExternalArrow.astro';
+
+const statusLabels: Record<string, string> = {
+  merged: 'Merged',
+  open: 'Open',
+  approved: 'Approved',
+};
+---
+
+<div>
+  <div
+    role="group"
+    aria-label="Filter pull requests by organization"
+    class="flex flex-wrap items-center gap-1.5 border-b border-hairline bg-panel/50 px-4 py-2"
+  >
+    {ORG_FILTERS.map((org) => {
+      const isAll = org === 'All';
+      return (
+        <button
+          type="button"
+          data-org-filter={org}
+          aria-pressed={isAll ? 'true' : 'false'}
+          class={`min-h-[28px] rounded-[4px] border px-2 py-0.5 font-mono text-[11px] transition-colors cursor-pointer ${
+            isAll
+              ? 'border-ink/30 bg-bg text-ink'
+              : 'border-hairline bg-transparent text-ink-3 hover:border-ink/25 hover:text-ink'
+          }`}
+        >
+          {org}
+        </button>
+      );
+    })}
+  </div>
+
+  <ul id="oss-pr-list" class="flex flex-col divide-y divide-hairline">
+    {pullRequests.map((pr) => (
+      <li
+        data-pr-item
+        data-org={pr.orgLabel}
+        class="transition-colors hover:bg-panel/60"
+      >
+        <a
+          href={pr.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block px-4 py-3"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <span class="text-[14px] leading-[22px] text-pretty text-ink-2 underline decoration-hairline underline-offset-[3px] transition-colors group-hover:text-ink group-hover:decoration-ink/40">
+              {pr.headline}
+            </span>
+            <ExternalArrow class="mt-0.5 shrink-0 font-mono text-[12px] text-ink-3 group-hover:text-ink" />
+          </div>
+          <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span>{pr.org}/{pr.repo}</span>
+              <span class="tabular-nums text-ink-2">#{pr.number}</span>
+              <span
+                class={
+                  pr.status === 'merged'
+                    ? 'rounded-[3px] border border-accent-green/25 bg-accent-green-bg px-1.5 py-[1px] text-[10px] leading-3.5 text-accent-green'
+                    : 'rounded-[3px] border border-hairline bg-panel px-1.5 py-[1px] text-[10px] leading-3.5 text-ink-3'
+                }
+              >
+                {statusLabels[pr.status]}
+              </span>
+            </div>
+            <span class="tabular-nums">{pr.date}</span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="border-t border-hairline px-4 py-2.5">
+    <a
+      href={allPullRequestsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group inline-flex items-baseline gap-1 font-mono text-[11px] text-ink-3 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+    >
+      <span>View all pull requests on GitHub</span>
+      <ExternalArrow />
+    </a>
+  </div>
+</div>

@@ -1,0 +1,261 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExternalArrow from '../../components/ExternalArrow.astro';
+import { projects } from '../../data/projects';
+import type { Project } from '../../data/projects';
+import { siteConfig } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  prevProject: Project | null;
+  nextProject: Project | null;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+
+const lightboxImage =
+  project.image
+    ? await getImage({
+        src: project.image,
+        format: 'webp',
+        width: Math.min(project.image.width, 1200),
+        quality: 78,
+      })
+    : null;
+---
+
+<BaseLayout
+  title={`${project.name} — ${siteConfig.name}`}
+  description={project.line}
+  canonicalPath={`/work/${project.slug}`}
+  isHome={false}
+>
+  <div class="border-b border-hairline px-4 py-2.5">
+    <a
+      href="/#work"
+      class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-3 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Back to work</span>
+    </a>
+  </div>
+
+  <header class="border-b border-hairline px-4 py-5">
+    <h1 class="text-[28px] leading-9 font-medium tracking-[-0.4px] text-balance text-ink">
+      {project.name}
+    </h1>
+    {project.subtitle && (
+      <p class="mt-1 font-mono text-[12px] text-ink-3">{project.subtitle}</p>
+    )}
+    <p class="mt-2.5 max-w-[60ch] text-[15px] leading-[24px] text-pretty text-ink-2">
+      {project.line}
+    </p>
+  </header>
+
+  <section aria-label="Project metadata" class="border-b border-hairline bg-panel/60">
+    <dl class="grid grid-cols-1 divide-y divide-hairline sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
+      <div class="px-4 py-3">
+        <dt class="font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">Role</dt>
+        <dd class="mt-0.5 text-[13px] text-ink-2">{project.caseStudy.role}</dd>
+      </div>
+      <div class="px-4 py-3">
+        <dt class="font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">Context</dt>
+        <dd class="mt-0.5 text-[13px] text-ink-2">{project.caseStudy.context}</dd>
+      </div>
+    </dl>
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-4 py-3">
+      <div class="flex flex-wrap gap-1.5">
+        {project.stack.map((s) => (
+          <span class="rounded-[4px] border border-hairline bg-bg px-1.5 py-[1px] font-mono text-[10px] leading-4 text-ink-3">
+            {s}
+          </span>
+        ))}
+      </div>
+      <div class="flex shrink-0 items-baseline gap-3 font-mono text-[11px]">
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-baseline gap-0.5 text-ink-3 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+          >
+            <span>Demo</span>
+            <ExternalArrow />
+          </a>
+        )}
+        <a
+          href={project.code}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-baseline gap-0.5 text-ink-2 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+        >
+          <span>Source on GitHub</span>
+          <ExternalArrow />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {project.image ? (
+    <section aria-label="Visual overview" class="border-b border-hairline bg-panel p-4">
+      <button
+        type="button"
+        data-lightbox-src={lightboxImage?.src ?? project.image.src}
+        data-lightbox-alt={project.imageAlt ?? `${project.name} visual`}
+        data-lightbox-caption={project.imageCaption ?? project.name}
+        aria-label={`Zoom ${project.name} image`}
+        class="group relative block w-full overflow-hidden rounded-[4px] text-left cursor-zoom-in"
+      >
+        <div class="shot-frame overflow-hidden rounded-[4px] bg-bg">
+          <Picture
+            src={project.image}
+            formats={['avif', 'webp']}
+            widths={[480, 720, 1200]}
+            sizes="(max-width: 715px) 100vw, 683px"
+            quality={85}
+            alt={project.imageAlt ?? `${project.name} visual`}
+            loading="eager"
+            decoding="async"
+            class="mx-auto h-auto max-h-[460px] w-full object-contain transition-transform duration-200 ease-out group-hover:scale-[1.01]"
+          />
+        </div>
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute right-2.5 bottom-2.5 rounded-[3px] border border-hairline bg-bg/90 px-1.5 py-0.5 font-mono text-[10px] leading-none text-ink-2 backdrop-blur-sm"
+        >
+          Click to zoom
+        </span>
+      </button>
+      {project.imageCaption && (
+        <p class="mt-2 font-mono text-[11px] leading-4 text-ink-3">{project.imageCaption}</p>
+      )}
+    </section>
+  ) : project.panel ? (
+    <section aria-label="System surface summary" class="border-b border-hairline bg-panel">
+      <div class="grid grid-cols-1 divide-y divide-hairline sm:grid-cols-2 sm:divide-y-0">
+        {project.panel.map((row, idx) => (
+          <div
+            class={`px-4 py-2.5 ${idx >= 2 ? 'sm:border-t sm:border-hairline' : ''} ${
+              idx % 2 === 1 ? 'sm:border-l sm:border-hairline' : ''
+            }`}
+          >
+            <div class="font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">{row.label}</div>
+            <div class="mt-0.5 font-mono text-[12px] text-ink-2">{row.value}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  ) : null}
+
+  <section aria-labelledby="problem-h" class="border-b border-hairline px-4 py-4">
+    <h2 id="problem-h" class="font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
+      Problem
+    </h2>
+    <p class="mt-2 text-[15px] leading-[25px] text-pretty text-ink-2">
+      {project.caseStudy.problem}
+    </p>
+  </section>
+
+  <section aria-labelledby="arch-h" class="border-b border-hairline">
+    <div class="border-b border-hairline px-4 py-2.5">
+      <h2 id="arch-h" class="font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
+        Architecture & Key Decisions
+      </h2>
+    </div>
+    <div class="divide-y divide-hairline">
+      {project.caseStudy.architecture.map((block) => (
+        <div class="px-4 py-3.5">
+          <h3 class="text-[15px] leading-6 font-medium text-ink">{block.title}</h3>
+          <p class="mt-1 text-[14px] leading-[23px] text-pretty text-ink-2">{block.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="tradeoffs-h" class="border-b border-hairline px-4 py-4">
+    <h2 id="tradeoffs-h" class="font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
+      Trade-offs
+    </h2>
+    <ul class="mt-2 flex flex-col gap-2 text-[14px] leading-[23px] text-pretty text-ink-2">
+      {project.caseStudy.tradeoffs.map((item) => (
+        <li class="flex gap-2">
+          <span aria-hidden="true" class="mt-[9px] block size-[3px] shrink-0 rounded-full bg-ink-3/70"></span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="outcome-h" class="border-b border-hairline px-4 py-4">
+    <h2 id="outcome-h" class="font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase">
+      Outcome
+    </h2>
+    <p class="mt-2 text-[15px] leading-[25px] text-pretty text-ink-2">
+      {project.caseStudy.outcome}
+    </p>
+  </section>
+
+  <nav
+    aria-label="Project pagination"
+    class="grid grid-cols-1 divide-y divide-hairline border-b border-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0"
+  >
+    <div class="px-4 py-3">
+      {prevProject ? (
+        <a
+          href={`/work/${prevProject.slug}`}
+          class="group block transition-colors"
+        >
+          <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">← Previous</span>
+          <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
+            {prevProject.name}
+          </span>
+        </a>
+      ) : (
+        <a
+          href="/#work"
+          class="group block transition-colors"
+        >
+          <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">← Index</span>
+          <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
+            All work
+          </span>
+        </a>
+      )}
+    </div>
+    <div class="px-4 py-3 sm:text-right">
+      {nextProject ? (
+        <a
+          href={`/work/${nextProject.slug}`}
+          class="group block transition-colors"
+        >
+          <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">Next →</span>
+          <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
+            {nextProject.name}
+          </span>
+        </a>
+      ) : (
+        <a
+          href="/#work"
+          class="group block transition-colors"
+        >
+          <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">Index →</span>
+          <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
+            Back to all work
+          </span>
+        </a>
+      )}
+    </div>
+  </nav>
+</BaseLayout>

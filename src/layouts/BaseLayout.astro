@@ -1,0 +1,532 @@
+---
+import '../styles/global.css';
+import Lightbox from '../components/Lightbox.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  includePersonSchema?: boolean;
+  isHome?: boolean;
+}
+
+const {
+  title = siteConfig.title,
+  description = siteConfig.metaDescription,
+  canonicalPath = '/',
+  ogImage = '/og.png',
+  includePersonSchema = false,
+  isHome = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const ogImageUrl = new URL(ogImage, siteConfig.siteUrl).toString();
+
+const navLinks = [
+  { label: 'Work', href: isHome ? '#work' : '/#work', section: 'work' },
+  { label: 'Open source', href: isHome ? '#open-source' : '/#open-source', section: 'open-source' },
+  { label: 'Stack', href: isHome ? '#stack' : '/#stack', section: 'stack' },
+  { label: 'Contact', href: isHome ? '#contact' : '/#contact', section: 'contact' },
+];
+
+const personSchema = includePersonSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: siteConfig.name,
+      url: siteConfig.siteUrl,
+      email: `mailto:${siteConfig.email}`,
+      jobTitle: 'Software Engineer',
+      affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Army Institute of Technology, Pune',
+      },
+      sameAs: siteConfig.sameAs,
+      knowsAbout: siteConfig.knowsAbout,
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@variable&display=swap" />
+
+    {personSchema && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    )}
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch {
+          // Ignore storage access failures
+        }
+      })();
+    </script>
+  </head>
+  <body data-email={siteConfig.email}>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-[4px] focus:border focus:border-hairline focus:bg-bg focus:px-3 focus:py-1.5 focus:font-mono focus:text-[12px] focus:text-ink"
+    >
+      Skip to content
+    </a>
+
+    <header class="sticky top-0 z-50 w-full border-b border-hairline bg-bg/85 backdrop-blur-md">
+      <div class="mx-auto flex h-[52px] w-full max-w-[715px] items-center justify-between px-4">
+        <a
+          href={isHome ? '#top' : '/'}
+          class="font-mono text-[11px] tracking-[0.18em] text-ink uppercase"
+        >
+          {siteConfig.name}
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-4">
+          <nav aria-label="Main" class="hidden items-center gap-5 sm:flex">
+            {navLinks.map((link) => (
+              <a
+                href={link.href}
+                data-nav-section={isHome ? link.section : undefined}
+                class="text-[13px] font-light text-ink-3 underline-offset-4 transition-colors hover:text-ink hover:underline"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            id="cmd-trigger"
+            aria-label="Open command palette"
+            class="inline-flex min-h-[32px] items-center gap-1 rounded-[4px] border border-hairline bg-panel px-2 py-1 font-mono text-[11px] text-ink-3 transition-colors hover:border-ink/30 hover:text-ink cursor-pointer"
+          >
+            <span>⌘K</span>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
+            class="inline-flex size-8 items-center justify-center rounded-[4px] border border-hairline bg-panel text-ink-2 transition-colors hover:border-ink/30 hover:text-ink cursor-pointer"
+          >
+            <svg
+              aria-hidden="true"
+              data-theme-sun
+              class="hidden size-3.5"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <circle cx="8" cy="8" r="3" />
+              <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round" />
+            </svg>
+            <svg
+              aria-hidden="true"
+              data-theme-moon
+              class="size-3.5"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <path d="M13.3 9.9A5.5 5.5 0 0 1 6.1 2.7a5.5 5.5 0 1 0 7.2 7.2Z" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            class="inline-flex min-h-[32px] items-center rounded-[4px] border border-hairline bg-panel px-2 py-1 font-mono text-[11px] text-ink-2 transition-colors hover:border-ink/30 hover:text-ink cursor-pointer sm:hidden"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <nav
+        id="mobile-nav"
+        aria-label="Mobile"
+        class="hidden border-t border-hairline bg-bg sm:hidden"
+      >
+        <div class="mx-auto flex w-full max-w-[715px] flex-col divide-y divide-hairline px-4">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              data-mobile-nav-link
+              class="py-2.5 text-[14px] text-ink-2 transition-colors hover:text-ink"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+
+    <div id="top" class="mx-auto w-full max-w-[715px] border-x border-hairline">
+      <div class="dotgrid h-20 border-b border-hairline sm:h-24" aria-hidden="true"></div>
+
+      <main id="main-content">
+        <slot />
+      </main>
+
+      <footer class="flex flex-col gap-1 border-b border-hairline px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between">
+        <div class="flex flex-wrap items-baseline gap-x-2 text-[13px] text-ink-3">
+          <span class="text-ink-2">{siteConfig.name}</span>
+          <span aria-hidden="true">·</span>
+          <span>{siteConfig.colophon}</span>
+        </div>
+        <div class="flex items-baseline gap-2 font-mono text-[11px] text-ink-3 tabular-nums">
+          <span id="pune-clock">{siteConfig.location}</span>
+          <span aria-hidden="true">·</span>
+          <span>© {siteConfig.year}</span>
+        </div>
+      </footer>
+
+      <div class="dotgrid h-16 sm:h-20" aria-hidden="true"></div>
+    </div>
+
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <Lightbox />
+    <CommandPalette />
+
+    <script>
+      const root = document.documentElement;
+      const announcer = document.getElementById('live-announcer');
+      const announce = (msg: string) => {
+        if (announcer) announcer.textContent = msg;
+      };
+
+      // 1. Theme toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      const sunIcon = themeBtn?.querySelector('[data-theme-sun]');
+      const moonIcon = themeBtn?.querySelector('[data-theme-moon]');
+
+      const syncThemeUI = () => {
+        const isDark = root.classList.contains('dark');
+        themeBtn?.setAttribute('aria-pressed', String(isDark));
+        sunIcon?.classList.toggle('hidden', !isDark);
+        moonIcon?.classList.toggle('hidden', isDark);
+      };
+
+      const toggleTheme = () => {
+        const nextDark = !root.classList.contains('dark');
+        root.classList.toggle('dark', nextDark);
+        try {
+          localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+        } catch {
+          // Ignore storage errors
+        }
+        syncThemeUI();
+        announce(nextDark ? 'Dark mode enabled' : 'Light mode enabled');
+      };
+
+      syncThemeUI();
+      themeBtn?.addEventListener('click', toggleTheme);
+
+      // 2. Mobile menu
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      const closeMobileNav = () => {
+        if (!mobileNav || !menuBtn) return;
+        mobileNav.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      };
+
+      menuBtn?.addEventListener('click', () => {
+        if (!mobileNav) return;
+        const willOpen = mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden', !willOpen);
+        menuBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      mobileNav?.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
+        el.addEventListener('click', closeMobileNav);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMobileNav();
+      });
+
+      // 3. Copy email buttons
+      const copyEmail = async (email: string, btn?: HTMLElement) => {
+        try {
+          await navigator.clipboard.writeText(email);
+          announce(`Copied ${email} to clipboard`);
+          if (btn) {
+            const labelEl = btn.querySelector('[data-copy-label]');
+            const copyIcon = btn.querySelector('[data-copy-icon]');
+            const checkIcon = btn.querySelector('[data-check-icon]');
+            const defaultLabel = btn.dataset.defaultLabel ?? 'Copy';
+            if (labelEl) labelEl.textContent = 'Copied';
+            copyIcon?.classList.add('hidden');
+            checkIcon?.classList.remove('hidden');
+            window.setTimeout(() => {
+              if (labelEl) labelEl.textContent = defaultLabel;
+              copyIcon?.classList.remove('hidden');
+              checkIcon?.classList.add('hidden');
+            }, 2000);
+          }
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      };
+
+      document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const email = btn.dataset.copyEmail;
+          if (email) void copyEmail(email, btn);
+        });
+      });
+
+      // 4. Org filter tabs (Open source section)
+      const orgFilterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-org-filter]'));
+      const prItems = Array.from(document.querySelectorAll<HTMLElement>('[data-pr-item]'));
+
+      orgFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetOrg = btn.dataset.orgFilter ?? 'All';
+          orgFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('border-ink/30', active);
+            b.classList.toggle('bg-bg', active);
+            b.classList.toggle('text-ink', active);
+            b.classList.toggle('border-hairline', !active);
+            b.classList.toggle('bg-transparent', !active);
+            b.classList.toggle('text-ink-3', !active);
+          });
+
+          let visibleCount = 0;
+          prItems.forEach((item) => {
+            const show = targetOrg === 'All' || item.dataset.org === targetOrg;
+            item.classList.toggle('hidden', !show);
+            if (show) visibleCount += 1;
+          });
+          announce(`Showing ${visibleCount} pull requests for ${targetOrg}`);
+        });
+      });
+
+      // 5. Scroll-spy for desktop nav
+      const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]'));
+      if (spyLinks.length > 0 && 'IntersectionObserver' in window) {
+        const sections = spyLinks
+          .map((link) => document.getElementById(link.dataset.navSection ?? ''))
+          .filter((el): el is HTMLElement => el !== null);
+
+        const setActiveLink = (id: string) => {
+          spyLinks.forEach((link) => {
+            const active = link.dataset.navSection === id;
+            link.classList.toggle('text-ink', active);
+            link.classList.toggle('font-medium', active);
+            link.classList.toggle('text-ink-3', !active);
+            link.classList.toggle('font-light', !active);
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible[0]?.target.id) {
+              setActiveLink(visible[0].target.id);
+            }
+          },
+          { rootMargin: '-80px 0px -65% 0px', threshold: 0.05 },
+        );
+
+        sections.forEach((s) => observer.observe(s));
+      }
+
+      // 6. Screenshot Lightbox
+      const lightbox = document.getElementById('shot-lightbox') as HTMLDialogElement | null;
+      const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+      let lastTrigger: HTMLElement | null = null;
+
+      document.querySelectorAll<HTMLElement>('[data-lightbox-src]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          if (!lightbox || !lightboxImg) return;
+          lastTrigger = trigger;
+          lightboxImg.src = trigger.dataset.lightboxSrc ?? '';
+          lightboxImg.alt = trigger.dataset.lightboxAlt ?? '';
+          if (lightboxCaption) {
+            lightboxCaption.textContent = trigger.dataset.lightboxCaption ?? '';
+          }
+          lightbox.showModal();
+        });
+      });
+
+      lightboxClose?.addEventListener('click', () => lightbox?.close());
+      lightbox?.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.close();
+      });
+      lightbox?.addEventListener('close', () => {
+        lastTrigger?.focus();
+      });
+
+      // 7. Command Palette (Cmd+K / Ctrl+K)
+      const palette = document.getElementById('cmd-palette') as HTMLDialogElement | null;
+      const paletteTrigger = document.getElementById('cmd-trigger');
+      const cmdInput = document.getElementById('cmd-input') as HTMLInputElement | null;
+      const cmdEmpty = document.getElementById('cmd-empty');
+      const cmdItems = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cmd-item]'));
+      let selectedIdx = 0;
+
+      const getVisibleItems = () => cmdItems.filter((item) => !item.classList.contains('hidden'));
+
+      const highlightIndex = (nextIdx: number) => {
+        const visible = getVisibleItems();
+        if (visible.length === 0) return;
+        selectedIdx = (nextIdx + visible.length) % visible.length;
+        cmdItems.forEach((item) => {
+          item.setAttribute('aria-selected', 'false');
+          item.classList.remove('bg-panel', 'text-ink');
+          item.classList.add('text-ink-2');
+        });
+        const active = visible[selectedIdx];
+        active.setAttribute('aria-selected', 'true');
+        active.classList.add('bg-panel', 'text-ink');
+        active.classList.remove('text-ink-2');
+        active.scrollIntoView({ block: 'nearest' });
+      };
+
+      const filterCommands = (query: string) => {
+        const q = query.trim().toLowerCase();
+        let count = 0;
+        cmdItems.forEach((item) => {
+          const hay = item.dataset.cmdSearch ?? '';
+          const match = q === '' || hay.includes(q);
+          item.classList.toggle('hidden', !match);
+          if (match) count += 1;
+        });
+        cmdEmpty?.classList.toggle('hidden', count > 0);
+        if (count > 0) highlightIndex(0);
+      };
+
+      const openPalette = () => {
+        if (!palette || !cmdInput) return;
+        closeMobileNav();
+        cmdInput.value = '';
+        filterCommands('');
+        palette.showModal();
+        cmdInput.focus();
+      };
+
+      const runCommand = (item: HTMLButtonElement) => {
+        const action = item.dataset.cmdAction;
+        const href = item.dataset.cmdHref ?? '';
+        palette?.close();
+
+        if (action === 'navigate' && href) {
+          window.location.href = href;
+        } else if (action === 'external' && href) {
+          window.open(href, '_blank', 'noopener,noreferrer');
+        } else if (action === 'copy-email') {
+          const email = document.body.dataset.email ?? '';
+          if (email) void copyEmail(email);
+        } else if (action === 'toggle-theme') {
+          toggleTheme();
+        }
+      };
+
+      paletteTrigger?.addEventListener('click', openPalette);
+      palette?.addEventListener('click', (e) => {
+        if (e.target === palette) palette.close();
+      });
+
+      cmdInput?.addEventListener('input', () => filterCommands(cmdInput.value));
+      cmdInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          highlightIndex(selectedIdx + 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          highlightIndex(selectedIdx - 1);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const active = getVisibleItems()[selectedIdx];
+          if (active) runCommand(active);
+        }
+      });
+
+      cmdItems.forEach((item) => {
+        item.addEventListener('mouseenter', () => {
+          const idx = getVisibleItems().indexOf(item);
+          if (idx >= 0) highlightIndex(idx);
+        });
+        item.addEventListener('click', () => runCommand(item));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (palette?.open) {
+            palette.close();
+          } else {
+            openPalette();
+          }
+        }
+      });
+
+      // 8. Live Pune IST clock
+      const clockEl = document.getElementById('pune-clock');
+      const updateClock = () => {
+        if (!clockEl) return;
+        try {
+          const time = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          }).format(new Date());
+          clockEl.textContent = `Pune, IN · ${time} IST`;
+        } catch {
+          clockEl.textContent = 'Pune, IN';
+        }
+      };
+      updateClock();
+      window.setInterval(updateClock, 60_000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+---
+import { projects } from '../data/projects';
+import { heroLinks, siteConfig } from '../data/site';
+
+type PaletteItem = {
+  id: string;
+  group: 'Work' | 'Sections' | 'Links' | 'Actions';
+  label: string;
+  hint: string;
+  action: 'navigate' | 'external' | 'copy-email' | 'toggle-theme';
+  href?: string;
+};
+
+const items: PaletteItem[] = [
+  ...projects.map((p) => ({
+    id: `work-${p.slug}`,
+    group: 'Work' as const,
+    label: p.name,
+    hint: `/work/${p.slug}`,
+    action: 'navigate' as const,
+    href: `/work/${p.slug}`,
+  })),
+  { id: 'sec-now', group: 'Sections', label: 'Now', hint: '#now', action: 'navigate', href: '/#now' },
+  { id: 'sec-work', group: 'Sections', label: 'Work', hint: '#work', action: 'navigate', href: '/#work' },
+  { id: 'sec-oss', group: 'Sections', label: 'Open source', hint: '#open-source', action: 'navigate', href: '/#open-source' },
+  { id: 'sec-stack', group: 'Sections', label: 'Stack', hint: '#stack', action: 'navigate', href: '/#stack' },
+  { id: 'sec-edu', group: 'Sections', label: 'Education', hint: '#education', action: 'navigate', href: '/#education' },
+  { id: 'sec-contact', group: 'Sections', label: 'Contact', hint: '#contact', action: 'navigate', href: '/#contact' },
+  ...heroLinks.map((link) => ({
+    id: `link-${link.label.toLowerCase()}`,
+    group: 'Links' as const,
+    label: `Open ${link.label}`,
+    hint: link.href.startsWith('/') ? link.href : 'External ↗',
+    action: 'external' as const,
+    href: link.href,
+  })),
+  {
+    id: 'act-copy-email',
+    group: 'Actions',
+    label: 'Copy email address',
+    hint: siteConfig.email,
+    action: 'copy-email',
+  },
+  {
+    id: 'act-toggle-theme',
+    group: 'Actions',
+    label: 'Toggle dark mode',
+    hint: 'Theme',
+    action: 'toggle-theme',
+  },
+];
+---
+
+<dialog
+  id="cmd-palette"
+  aria-label="Command palette"
+  class="m-auto mt-[14vh] w-[calc(100vw-2rem)] max-w-[520px] rounded-[6px] border border-hairline bg-bg p-0 text-ink shadow-2xl"
+>
+  <div class="flex items-center gap-2 border-b border-hairline px-3.5 py-2.5">
+    <span aria-hidden="true" class="font-mono text-[12px] text-ink-3">&gt;</span>
+    <input
+      id="cmd-input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Jump to project, section, or action..."
+      aria-label="Filter commands"
+      class="w-full bg-transparent text-[14px] text-ink placeholder:text-ink-3 focus:outline-none"
+    />
+    <kbd class="shrink-0 rounded-[3px] border border-hairline bg-panel px-1.5 py-0.5 font-mono text-[10px] text-ink-3">Esc</kbd>
+  </div>
+
+  <div id="cmd-list" role="listbox" aria-label="Commands" class="max-h-[340px] overflow-y-auto py-1.5">
+    {items.map((item, idx) => (
+      <button
+        type="button"
+        role="option"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-cmd-item
+        data-cmd-index={idx}
+        data-cmd-action={item.action}
+        data-cmd-href={item.href ?? ''}
+        data-cmd-search={`${item.group} ${item.label} ${item.hint}`.toLowerCase()}
+        class={`flex w-full items-center justify-between gap-4 px-3.5 py-2 text-left transition-colors cursor-pointer ${
+          idx === 0 ? 'bg-panel text-ink' : 'text-ink-2 hover:bg-panel/70'
+        }`}
+      >
+        <div class="flex min-w-0 items-baseline gap-2.5">
+          <span class="w-16 shrink-0 font-mono text-[10px] tracking-[0.06em] text-ink-3 uppercase">{item.group}</span>
+          <span class="truncate text-[13px] font-medium">{item.label}</span>
+        </div>
+        <span class="shrink-0 font-mono text-[11px] text-ink-3">{item.hint}</span>
+      </button>
+    ))}
+    <p id="cmd-empty" class="hidden px-3.5 py-6 text-center font-mono text-[12px] text-ink-3">
+      No matching commands.
+    </p>
+  </div>
+
+  <div class="flex items-center justify-between border-t border-hairline bg-panel px-3.5 py-1.5 font-mono text-[10px] text-ink-3">
+    <span>↑↓ navigate · ↵ select</span>
+    <span>⌘K / Ctrl+K</span>
+  </div>
+</dialog>
