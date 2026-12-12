@@ -105,3 +105,50 @@ html.dark dialog::backdrop {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  :root,
+  html.dark {
+    --bg: #ffffff;
+    --panel: #fafafa;
+    --hairline: #d4d4d4;
+    --ink: #111111;
+    --ink-2: #262626;
+    --ink-3: #4a4a4a;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  body > header,
+  .dotgrid,
+  #mobile-nav,
+  #theme-toggle,
+  #cmd-trigger,
+  [data-copy-email],
+  [role="group"][aria-label="Filter pull requests by organization"],
+  dialog {
+    display: none !important;
+  }
+
+  #top {
+    max-width: 100% !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  article,
+  li[data-pr-item] {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}

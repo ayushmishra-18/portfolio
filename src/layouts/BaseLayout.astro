@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import Lightbox from '../components/Lightbox.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import { siteConfig } from '../data/site';
@@ -11,6 +12,7 @@ interface Props {
   ogImage?: string;
   includePersonSchema?: boolean;
   isHome?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   ogImage = '/og.png',
   includePersonSchema = false,
   isHome = false,
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
@@ -57,6 +60,7 @@ const personSchema = includePersonSchema
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
 
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -471,6 +475,9 @@ const personSchema = includePersonSchema
       };
 
       paletteTrigger?.addEventListener('click', openPalette);
+      document.querySelectorAll<HTMLElement>('[data-cmd-open]').forEach((el) => {
+        el.addEventListener('click', openPalette);
+      });
       palette?.addEventListener('click', (e) => {
         if (e.target === palette) palette.close();
       });
@@ -528,5 +535,6 @@ const personSchema = includePersonSchema
       updateClock();
       window.setInterval(updateClock, 60_000);
     </script>
+    <Analytics />
   </body>
 </html>

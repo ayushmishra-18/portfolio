@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout
+  title={`Not found — ${siteConfig.name}`}
+  description="The page you requested could not be found."
+  canonicalPath="/404"
+  noindex={true}
+  isHome={false}
+>
+  <section aria-labelledby="not-found-heading" class="border-b border-hairline px-4 py-12 sm:py-16">
+    <p class="font-mono text-[11px] tracking-[0.14em] text-ink-3 uppercase">404</p>
+    <h1
+      id="not-found-heading"
+      class="mt-2 text-2xl leading-8 font-medium tracking-[-0.4px] text-balance text-ink"
+    >
+      Page not found
+    </h1>
+    <p class="mt-2 max-w-[46ch] text-[15px] leading-[24px] text-pretty text-ink-3">
+      That route does not exist or may have moved. Head back home or open the command palette to jump to a project.
+    </p>
+    <div class="mt-5 flex flex-wrap items-center gap-4 font-mono text-[12px]">
+      <a
+        href="/"
+        class="inline-flex min-h-[32px] items-center gap-1.5 text-ink-2 underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back home</span>
+      </a>
+      <button
+        type="button"
+        data-cmd-open
+        class="inline-flex min-h-[32px] items-center gap-1.5 rounded-[4px] border border-hairline bg-panel px-2.5 py-1 font-mono text-[11px] text-ink-2 transition-colors hover:border-ink/30 hover:text-ink cursor-pointer"
+      >
+        <span>Jump with ⌘K</span>
+      </button>
+    </div>
+  </section>
+</BaseLayout>

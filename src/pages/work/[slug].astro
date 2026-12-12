@@ -11,16 +11,16 @@ export function getStaticPaths() {
     params: { slug: project.slug },
     props: {
       project,
-      prevProject: index > 0 ? projects[index - 1] : null,
-      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+      prevProject: projects[(index - 1 + projects.length) % projects.length],
+      nextProject: projects[(index + 1) % projects.length],
     },
   }));
 }
 
 interface Props {
   project: Project;
-  prevProject: Project | null;
-  nextProject: Project | null;
+  prevProject: Project;
+  nextProject: Project;
 }
 
 const { project, prevProject, nextProject } = Astro.props;
@@ -40,6 +40,7 @@ const lightboxImage =
   title={`${project.name} — ${siteConfig.name}`}
   description={project.line}
   canonicalPath={`/work/${project.slug}`}
+  ogImage={`/og/${project.slug}.png`}
   isHome={false}
 >
   <div class="border-b border-hairline px-4 py-2.5">
@@ -211,51 +212,27 @@ const lightboxImage =
     aria-label="Project pagination"
     class="grid grid-cols-1 divide-y divide-hairline border-b border-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0"
   >
-    <div class="px-4 py-3">
-      {prevProject ? (
-        <a
-          href={`/work/${prevProject.slug}`}
-          class="group block transition-colors"
-        >
-          <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">← Previous</span>
-          <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
-            {prevProject.name}
-          </span>
-        </a>
-      ) : (
-        <a
-          href="/#work"
-          class="group block transition-colors"
-        >
-          <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">← Index</span>
-          <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
-            All work
-          </span>
-        </a>
-      )}
-    </div>
-    <div class="px-4 py-3 sm:text-right">
-      {nextProject ? (
-        <a
-          href={`/work/${nextProject.slug}`}
-          class="group block transition-colors"
-        >
-          <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">Next →</span>
-          <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
-            {nextProject.name}
-          </span>
-        </a>
-      ) : (
-        <a
-          href="/#work"
-          class="group block transition-colors"
-        >
-          <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">Index →</span>
-          <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
-            Back to all work
-          </span>
-        </a>
-      )}
-    </div>
+    <a
+      href={`/work/${prevProject.slug}`}
+      class="group block px-4 py-3 transition-colors hover:bg-panel/60 focus-visible:outline-offset-[-2px]"
+    >
+      <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">
+        ← Previous
+      </span>
+      <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
+        {prevProject.name}
+      </span>
+    </a>
+    <a
+      href={`/work/${nextProject.slug}`}
+      class="group block px-4 py-3 transition-colors hover:bg-panel/60 focus-visible:outline-offset-[-2px] sm:text-right"
+    >
+      <span class="block font-mono text-[10px] tracking-[0.08em] text-ink-3 uppercase">
+        Next →
+      </span>
+      <span class="mt-0.5 block text-[14px] font-medium text-ink-2 underline decoration-hairline underline-offset-4 group-hover:text-ink group-hover:decoration-ink/40">
+        {nextProject.name}
+      </span>
+    </a>
   </nav>
 </BaseLayout>
