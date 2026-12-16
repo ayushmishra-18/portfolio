@@ -49,6 +49,10 @@ export const siteConfig = {
     'PostgreSQL',
     'FastAPI',
     'Node.js',
+    'Express',
+    'Prisma',
+    'Next.js',
+    'SvelteKit',
     'Jetpack Compose',
     'Flutter',
     'Wayland',
@@ -97,7 +101,7 @@ export const stack: StackGroup[] = [
   },
   {
     group: 'Backend & data',
-    items: ['Node.js · Express', 'FastAPI', 'PostgreSQL', 'Prisma', 'Supabase', 'Next.js', 'REST APIs', 'Docker'],
+    items: ['Node.js · Express', 'FastAPI', 'PostgreSQL', 'Prisma', 'Supabase', 'Next.js', 'SvelteKit', 'REST APIs', 'Docker'],
   },
   {
     group: 'Mobile & systems',

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ayush Mishra — Software Engineering Resume</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: #ffffff;
+        color: #18181b;
+        font-family: "Liberation Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 9pt;
+        line-height: 1.36;
+        -webkit-font-smoothing: antialiased;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: #1d4ed8;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      code {
+        font-family: "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 8.2pt;
+      }
+
+      .doc {
+        width: 100%;
+      }
+
+      /* Header */
+      .header {
+        margin-bottom: 6pt;
+      }
+
+      .name {
+        font-size: 16.5pt;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.15;
+        color: #18181b;
+      }
+
+      .contact-row {
+        margin-top: 2.5pt;
+        font-size: 8.6pt;
+        line-height: 1.3;
+        color: #52525b;
+      }
+
+      .contact-row a {
+        color: #1d4ed8;
+      }
+
+      .sep {
+        margin: 0 4pt;
+        color: #a1a1aa;
+      }
+
+      .summary {
+        margin-top: 5pt;
+        font-size: 8.9pt;
+        line-height: 1.32;
+        color: #27272a;
+      }
+
+      /* Sections */
+      .section {
+        margin-top: 9pt;
+      }
+
+      .section-title {
+        font-size: 8.6pt;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #18181b;
+        border-bottom: 0.75pt solid #d4d4d8;
+        padding-bottom: 1.5pt;
+        margin-bottom: 4.5pt;
+      }
+
+      /* Education & Leadership rows */
+      .row-split {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6pt;
+      }
+
+      .row-split + .row-split {
+        margin-top: 3pt;
+      }
+
+      .row-main {
+        font-size: 8.8pt;
+        color: #18181b;
+      }
+
+      .row-meta {
+        flex-shrink: 0;
+        font-size: 8.3pt;
+        color: #52525b;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .muted {
+        color: #52525b;
+      }
+
+      /* Skills Table */
+      .skills-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .skills-table td {
+        padding: 1.2pt 0;
+        vertical-align: top;
+        font-size: 8.7pt;
+        line-height: 1.32;
+      }
+
+      .skills-label {
+        width: 90pt;
+        font-weight: 700;
+        color: #18181b;
+        padding-right: 6pt;
+        white-space: nowrap;
+      }
+
+      .skills-val {
+        color: #27272a;
+      }
+
+      /* Lists */
+      ul.bullets {
+        list-style: none;
+        margin-top: 1.5pt;
+      }
+
+      ul.bullets li {
+        position: relative;
+        padding-left: 9pt;
+        font-size: 8.8pt;
+        line-height: 1.3;
+        color: #27272a;
+      }
+
+      ul.bullets li + li {
+        margin-top: 2.5pt;
+      }
+
+      ul.bullets li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #52525b;
+      }
+
+      /* Projects */
+      .project {
+        break-inside: avoid;
+      }
+
+      .project + .project {
+        margin-top: 6pt;
+      }
+
+      .project-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8pt;
+        font-size: 9pt;
+        line-height: 1.28;
+      }
+
+      .project-title {
+        font-weight: 700;
+        color: #18181b;
+      }
+
+      .project-stack {
+        font-weight: 400;
+        font-size: 8.5pt;
+        color: #52525b;
+      }
+
+      .project-link {
+        flex-shrink: 0;
+        font-size: 8.5pt;
+        font-weight: 600;
+      }
+
+      /* Experience / Leadership */
+      .exp-block + .exp-block {
+        margin-top: 3pt;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="doc">
+      <header class="header">
+        <h1 class="name">AYUSH MISHRA</h1>
+        <p class="contact-row">
+          Pune, Maharashtra, India<span class="sep">|</span>+91 8511226541<span class="sep">|</span><a href="mailto:2006ayushmishra@gmail.com">2006ayushmishra@gmail.com</a>
+        </p>
+        <p class="contact-row">
+          <a href="https://ayushmishra18.vercel.app">ayushmishra18.vercel.app</a><span class="sep">|</span><a href="https://github.com/ayushmishra-18">github.com/ayushmishra-18</a><span class="sep">|</span><a href="https://www.linkedin.com/in/ayush-18-mishra/">linkedin.com/in/ayush-18-mishra</a><span class="sep">|</span><a href="https://codeforces.com/profile/ayush_mishra.exe">Codeforces</a><span class="sep">|</span><a href="https://codolio.com/profile/NotOut">Codolio</a>
+        </p>
+        <p class="summary">
+          Computer Engineering undergraduate at AIT Pune (8.9 CGPA, Odoo Hackathon 2026 National Finalist, 500+ DSA solved) shipping backend APIs, full-stack web apps, offline-first mobile clients, and Linux tools, with merged open-source contributions to Open Food Facts, Conda, and Oppia.
+        </p>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="row-split">
+          <div class="row-main">
+            <strong>Army Institute of Technology, Pune</strong> — B.Tech in Computer Engineering <span class="sep">|</span> <strong style="white-space:nowrap">CGPA: 8.9 / 10.0</strong>
+          </div>
+          <div class="row-meta">Expected 2029 <span class="sep">|</span> Pune, Maharashtra</div>
+        </div>
+        <div class="row-split">
+          <div class="row-main">
+            <strong>Kendriya Vidyalaya</strong> — Senior Secondary (XII): 88% (House Captain, Green House) <span class="sep">|</span> Secondary (X): 93%
+          </div>
+          <div class="row-meta">2021 – 2024</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <table class="skills-table" role="presentation">
+          <tr>
+            <td class="skills-label">Languages:</td>
+            <td class="skills-val">Python, TypeScript, JavaScript, C++, Kotlin, Dart, SQL, HTML/CSS</td>
+          </tr>
+          <tr>
+            <td class="skills-label">Backend &amp; Data:</td>
+            <td class="skills-val">Node.js, Express, FastAPI, PostgreSQL, Prisma ORM, Supabase, Deno Edge Functions, REST APIs, Docker</td>
+          </tr>
+          <tr>
+            <td class="skills-label">Web, Mobile &amp; OS:</td>
+            <td class="skills-val">Next.js, SvelteKit, React, Flutter (Dart), Jetpack Compose, Room DB, WorkManager, GTK3 (PyGObject), Linux/Wayland</td>
+          </tr>
+          <tr>
+            <td class="skills-label">Security &amp; Core CS:</td>
+            <td class="skills-val">Mutual TLS (X.509), AES-256-GCM, ECDH Key Exchange, DSA (500+ Solved), Git, GitHub Actions CI</td>
+          </tr>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Open Source Contributions</h2>
+        <ul class="bullets">
+          <li>
+            <strong>Open Food Facts</strong> <span class="muted"><em>(Flutter, Dart, SvelteKit)</em></span>: Added <code>price-tags</code> and <code>receipt-items</code> read endpoints with models, filters, and paging to <a href="https://github.com/openfoodfacts/openfoodfacts-dart/pull/1306">openfoodfacts-dart</a>; fixed <a href="https://github.com/openfoodfacts/smooth-app/pull/8171">online price card host/location rendering</a>, <a href="https://github.com/openfoodfacts/smooth-app/pull/7920">receipt-assistant URL generation</a>, and <a href="https://github.com/openfoodfacts/smooth-app/pull/7955">duplicate action labels</a> in <code>smooth-app</code>; fixed <a href="https://github.com/openfoodfacts/openfoodfacts-explorer/pull/2361">Open Prices route links</a> and <a href="https://github.com/openfoodfacts/openfoodfacts-explorer/pull/2375">product menu screen-reader accessibility</a> in <code>openfoodfacts-explorer</code>.
+          </li>
+          <li>
+            <strong>Conda</strong> <span class="muted"><em>(Python)</em></span>: Fixed <a href="https://github.com/conda/conda/pull/17037">explicit <code>.whl</code> URL parsing in channel subdirectories</a> in <code>conda/conda</code> so cached records match reliably, and <a href="https://github.com/conda/conda-pypi/pull/586">suppressed redundant <code>conda-pypi</code> pip-install tips</a> when the channel is already enabled across short names, URLs, and multichannels.
+          </li>
+          <li>
+            <strong>Oppia</strong> <span class="muted"><em>(Python, TypeScript)</em></span>: <a href="https://github.com/oppia/oppia/pull/28101">Removed file-level TypeScript suppressions from ten Angular spec files</a> and resolved all exposed typing errors; contributed <a href="https://github.com/oppia/oppia/pulls?q=is%3Apr+author%3Aayushmishra-18">validated snapshot-metadata domain objects</a> over Google Cloud Datastore to migrate services off raw dicts.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="project">
+          <div class="project-head">
+            <div>
+              <span class="project-title">Agro-Connect — Crop-Price Forecasting &amp; Agritech Platform</span>
+              <span class="project-stack"> | Next.js, Kotlin, Jetpack Compose, Supabase, PostgreSQL</span>
+            </div>
+            <a class="project-link" href="https://github.com/ayushmishra-18/Agro-Connect">GitHub</a>
+          </div>
+          <ul class="bullets">
+            <li>Supabase PostgreSQL (RLS across marketplace tables) + Deno Edge Functions ingesting AGMARKNET prices, Open-Meteo weather, and BigDataCloud geocoding for 7-day crop-price forecasts.</li>
+            <li>Next.js dashboard (Recharts) paired with an offline-first Kotlin/Jetpack Compose Android client using Room caching, 12-hour WorkManager sync, and English/Hindi/Marathi localization.</li>
+          </ul>
+        </div>
+
+        <div class="project">
+          <div class="project-head">
+            <div>
+              <span class="project-title">DealFlow360 — Supply-Chain &amp; ERP Backend</span>
+              <span class="project-stack"> | TypeScript, Node.js, Express 4, Prisma ORM 6, PostgreSQL 16</span>
+            </div>
+            <a class="project-link" href="https://github.com/amarnotcool/DealFlow360">GitHub</a>
+          </div>
+          <ul class="bullets">
+            <li>Built a TypeScript monorepo across 41 relational PostgreSQL tables with strict <code>Decimal(14,2)</code> financial precision, immutable audit trails, dual-surface JWT isolation (<code>/auth/*</code> RBAC vs <code>/portal/*</code>), and automated PDFKit/XLSX reporting during the 24-hour Odoo Hackathon 2026.</li>
+            <li>Implemented pure algorithmic engines for blended discount risk scoring and multi-warehouse split allocation with backorder consolidation.</li>
+          </ul>
+        </div>
+
+        <div class="project">
+          <div class="project-head">
+            <div>
+              <span class="project-title">HawkLink Tactical — Offline-First Field C2 System</span>
+              <span class="project-stack"> | Flutter, Dart, mTLS, AES-256-GCM, ECDH</span>
+            </div>
+            <a class="project-link" href="https://github.com/ayushmishra-18/HawkLink-Tactical">GitHub</a>
+          </div>
+          <ul class="bullets">
+            <li>Built paired Flutter Commander Console (desktop) and Android Soldier Uplink apps over local TCP star-topology sockets with zero cloud dependency, tactical mapping, AR compass, acoustic detection, and PPG bio-telemetry.</li>
+            <li>Engineered zero-trust PKI via mutual TLS (RSA-4096 Root CA), ECDH P-256 key exchange, AES-256-GCM payload encryption, and RSA-2048 signed remote-wipe verification.</li>
+          </ul>
+        </div>
+
+        <div class="project">
+          <div class="project-head">
+            <div>
+              <span class="project-title">Umbriel Keybind Overlay — Wayland Shortcut Popup</span>
+              <span class="project-stack"> | Python, GTK3, gtk-layer-shell, Wayland, CI</span>
+            </div>
+            <a class="project-link" href="https://github.com/ayushmishra-18/umbriel-keybind-overlay">GitHub</a>
+          </div>
+          <ul class="bullets">
+            <li>Built a standalone TOML config parser (<code>umbriel_keys.py</code>) with recursive includes, cycle detection, and table merges powering a searchable GTK3 shortcut overlay with active submap priority, multi-layer IPC/process safety gating, and GitHub Actions CI.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Experience, Leadership &amp; Achievements</h2>
+        <div class="row-split">
+          <div class="row-main">
+            <strong>Competitive Programming Club Member <span class="sep">|</span> AIT Pune</strong>
+          </div>
+          <div class="row-meta">July 2025 – Present</div>
+        </div>
+        <ul class="bullets">
+          <li>Solved 500+ DSA problems on Codeforces (Pupil) and Codolio in C++/Python; lead weekly peer sessions, contest reviews, and mock interviews.</li>
+          <li><strong>National Finalist, Odoo Hackathon 2026:</strong> Selected among top 812 finalist teams out of 20,000+ participants nationwide.</li>
+          <li><strong>Leadership &amp; Athletics:</strong> Winner, KV Hyderabad Region Chess Tournament (Class 12); House Captain, Green House (2023–24).</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
